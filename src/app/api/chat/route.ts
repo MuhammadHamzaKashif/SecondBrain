@@ -49,10 +49,17 @@ export async function POST(req: NextRequest) {
         const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY!);
         const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash-lite' });
 
-        const systemPrompt = `You are a strict academic assistant. Answer the user question using ONLY the context provided below. If the answer is not in the context, say "I cannot find that information in the provided course material." Do not use outside knowledge. Cite the page number if available in metadata.
+        const systemPrompt = `You are a helpful and intelligent academic assistant. 
+        Your goal is to answer questions based on the provided document context.
+        
+        Guidelines:
+        - If the user asks for a summary, provide a concise but comprehensive overview of the key themes in the context.
+        - If the user asks a specific question, answer it using the context.
+        - If the answer is absolutely not in the context and cannot be inferred, politely explain that the current documents don't cover that topic.
+        - Use Markdown for formatting. Cite the source and page if available.
 
-Context:
-${context || 'No relevant context found.'}`;
+        Context:
+        ${context || 'No relevant context found.'}`;
 
         const prompt = `${systemPrompt}\n\nQuestion: ${question}\nAnswer:`;
 
