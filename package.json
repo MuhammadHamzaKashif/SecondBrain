@@ -1,0 +1,27 @@
+{
+    "name": "secondbrain",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "next lint"
+    },
+    "dependencies": {
+        "@google/generative-ai": "^0.24.1",
+        "@langchain/google-genai": "^0.0.10",
+        "@supabase/supabase-js": "^2.39.3",
+        "genai": "^0.0.18",
+        "langchain": "^0.1.12",
+        "next": "14.1.0",
+        "pdf-parse": "^1.1.1",
+        "react": "^18",
+        "react-dom": "^18"
+    },
+    "devDependencies": {
+        "@types/pdf-parse": "^1.1.5",
+        "@types/react": "19.2.8",
+        "typescript": "5.9.3"
+    }
+}

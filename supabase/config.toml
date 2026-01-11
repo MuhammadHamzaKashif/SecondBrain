@@ -1,0 +1,14 @@
+[project]
+id = "second-brain"
+
+[api]
+port = 54321
+
+[db]
+port = 54322
+
+[auth]
+site_url = "http://localhost:3000"
+
+[storage]
+enabled = true
